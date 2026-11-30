@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+
+            <group
+                android:name="emblem_group"
+                android:pivotX="54"
+                android:pivotY="54"
+                android:scaleX="0.92"
+                android:scaleY="0.92">
+
+                <!-- Subtle dark precision CAD grid ring inside Android 12 safe circle -->
+                <path
+                    android:name="outer_ring"
+                    android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z"
+                    android:strokeWidth="1.2"
+                    android:strokeColor="#27272A" />
+
+                <!-- Primary 45-degree bent Tray/Conduit CAD arm (Zinc 50) -->
+                <path
+                    android:name="bent_arm"
+                    android:pathData="M34,68 L52,68 L69,43"
+                    android:strokeWidth="5.2"
+                    android:strokeColor="#FAFAFA"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:trimPathEnd="0" />
+
+                <!-- Parallel inner rail / offset trace (Zinc 400) -->
+                <path
+                    android:name="inner_rail"
+                    android:pathData="M34,60 L47.5,60 L61.5,39.5"
+                    android:strokeWidth="2.4"
+                    android:strokeColor="#A1A1AA"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:trimPathEnd="0" />
+
+                <!-- Cyan fold centerline -->
+                <path
+                    android:name="fold_line"
+                    android:pathData="M50,73 L55,56"
+                    android:strokeWidth="2"
+                    android:strokeColor="#38BDF8"
+                    android:strokeLineCap="round"
+                    android:trimPathEnd="0" />
+
+                <!-- Amber V-cut / angle indicator wedge -->
+                <path
+                    android:name="cut_wedge"
+                    android:pathData="M54,48 L60,52 L54,56 Z"
+                    android:fillColor="#F59E0B"
+                    android:fillAlpha="0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="emblem_group">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.88"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.88"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="bent_arm">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="360"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="inner_rail">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="360"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:startOffset="60"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="fold_line">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="260"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:startOffset="180"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="cut_wedge">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="220"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="fillAlpha"
+                android:startOffset="240"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

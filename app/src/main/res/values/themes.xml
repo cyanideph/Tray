@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TrayBend" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/zinc_950</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.TrayBend.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/zinc_950</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_traybend</item>
+        <item name="windowSplashScreenAnimationDuration">500</item>
+        <item name="postSplashScreenTheme">@style/Theme.TrayBend</item>
+    </style>
+</resources>

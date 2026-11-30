@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Back up user preferences and saved field cut list stored in Jetpack DataStore -->
+    <include domain="file" path="datastore/traybend_prefs.preferences_pb" />
+</full-backup-content>

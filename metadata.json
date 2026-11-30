@@ -1,0 +1,6 @@
+{
+  "name": "TrayBend",
+  "description": "Precision cable tray fabrication and EMT/IMC conduit bending calculator with interactive blueprints and field cut-lists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
