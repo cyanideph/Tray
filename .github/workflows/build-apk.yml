@@ -57,11 +57,11 @@ jobs:
           fi
 
       - name: Run unit tests
-        run: gradle :app:testDebugUnitTest --tests com.example.CalculatorUnitTest
+        run: gradle :app:testDebugUnitTest --tests com.example.CalculatorUnitTest --no-configuration-cache
 
       - name: Build signed test APK
         run: |
-          gradle :app:assembleDebug
+          gradle :app:assembleDebug --no-configuration-cache
           cp app/build/outputs/apk/debug/app-debug.apk TrayBend-debug.apk
 
       - name: Upload APK workflow artifact

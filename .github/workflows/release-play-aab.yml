@@ -48,7 +48,7 @@ jobs:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          gradle :app:bundleRelease
+          gradle :app:bundleRelease --no-configuration-cache
           cp app/build/outputs/bundle/release/app-release.aab TrayBend-release.aab
           cp app/build/outputs/mapping/release/mapping.txt TrayBend-mapping.txt
 
