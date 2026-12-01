@@ -282,4 +282,15 @@ class CalculatorUnitTest {
         assertEquals(10, emtFill["#10"])
         assertEquals(17, imcFill["#12"])
     }
+
+    @Test
+    fun helpCatalog_coversAllTrayAndPipeModesWithSteps() {
+        val trayModesCovered = com.example.ui.components.HelpCatalog.trayGuides.mapNotNull { it.targetTrayMode }.toSet()
+        val pipeModesCovered = com.example.ui.components.HelpCatalog.pipeGuides.mapNotNull { it.targetPipeMode }.toSet()
+        assertEquals(TrayMode.entries.toSet(), trayModesCovered)
+        assertEquals(PipeMode.entries.toSet(), pipeModesCovered)
+        assertTrue(com.example.ui.components.HelpCatalog.toolGuides.all { it.steps.isNotEmpty() })
+        assertTrue(com.example.ui.components.HelpCatalog.trayGuides.all { it.steps.isNotEmpty() })
+        assertTrue(com.example.ui.components.HelpCatalog.pipeGuides.all { it.steps.isNotEmpty() })
+    }
 }

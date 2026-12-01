@@ -10,8 +10,10 @@ import com.example.domain.TrayCalculator
 import com.example.model.CutListItem
 import com.example.model.PipeBendResult
 import com.example.model.PipeInputs
+import com.example.model.PipeMode
 import com.example.model.TrayCutResult
 import com.example.model.TrayInputs
+import com.example.model.TrayMode
 import com.example.model.UnitSystem
 import com.example.model.WorkspaceTab
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,6 +37,7 @@ data class TrayBendUiState(
     val showBenderDialog: Boolean = false,
     val showAngleLevelSheet: Boolean = false,
     val showBeginnerGuideSheet: Boolean = false,
+    val showHelpPage: Boolean = false,
     val isPrefsLoaded: Boolean = false
 )
 
@@ -134,6 +137,41 @@ class TrayBendViewModel(application: Application) : AndroidViewModel(application
 
     fun setShowBeginnerGuideSheet(show: Boolean) {
         _uiState.update { it.copy(showBeginnerGuideSheet = show) }
+    }
+
+    fun setShowHelpPage(show: Boolean) {
+        _uiState.update {
+            it.copy(
+                showHelpPage = show,
+                showBeginnerGuideSheet = if (show) false else it.showBeginnerGuideSheet
+            )
+        }
+    }
+
+    fun openTrayModeFromHelp(mode: TrayMode) {
+        _uiState.update { state ->
+            val updated = state.trayInputs.copy(mode = mode)
+            state.copy(
+                activeTab = WorkspaceTab.CABLE_TRAY,
+                trayInputs = updated,
+                trayResult = TrayCalculator.calculate(updated, state.unitSystem),
+                showHelpPage = false,
+                showBeginnerGuideSheet = false
+            )
+        }
+    }
+
+    fun openPipeModeFromHelp(mode: PipeMode) {
+        _uiState.update { state ->
+            val updated = state.pipeInputs.copy(mode = mode)
+            state.copy(
+                activeTab = WorkspaceTab.EMT_IMC_PIPE,
+                pipeInputs = updated,
+                pipeResult = PipeCalculator.calculate(updated, state.unitSystem),
+                showHelpPage = false,
+                showBeginnerGuideSheet = false
+            )
+        }
     }
 
     fun saveCurrentToCutList(): String {

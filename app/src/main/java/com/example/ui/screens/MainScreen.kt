@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.model.PipeMode
 import com.example.model.TrayMode
@@ -73,6 +74,16 @@ fun MainScreen(
     viewModel: TrayBendViewModel,
     modifier: Modifier = Modifier
 ) {
+    if (state.showHelpPage) {
+        HelpScreen(
+            onOpenTrayMode = viewModel::openTrayModeFromHelp,
+            onOpenPipeMode = viewModel::openPipeModeFromHelp,
+            onBack = { viewModel.setShowHelpPage(false) },
+            modifier = modifier
+        )
+        return
+    }
+
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -115,12 +126,16 @@ fun MainScreen(
                                 Text(
                                     text = "TrayBend",
                                     style = MaterialTheme.typography.titleLarge,
-                                    color = MaterialTheme.colorScheme.onBackground
+                                    color = MaterialTheme.colorScheme.onBackground,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
                                     text = "TRAY & CONDUIT CAD",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
                         }
@@ -161,18 +176,6 @@ fun MainScreen(
                         }
 
                         IconButton(
-                            onClick = { viewModel.setShowAngleLevelSheet(true) },
-                            modifier = Modifier
-                                .size(48.dp)
-                                .testTag("btn_open_angle_level")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Explore,
-                                contentDescription = "Open digital bend angle level"
-                            )
-                        }
-
-                        IconButton(
                             onClick = { viewModel.toggleDarkBlueprint() },
                             modifier = Modifier
                                 .size(48.dp)
@@ -181,6 +184,18 @@ fun MainScreen(
                             Icon(
                                 imageVector = if (state.darkBlueprint) Icons.Default.Brightness7 else Icons.Default.Brightness4,
                                 contentDescription = "Toggle dark or light blueprint"
+                            )
+                        }
+
+                        IconButton(
+                            onClick = { viewModel.setShowHelpPage(true) },
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("btn_open_help_page")
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                                contentDescription = "Open help and field manual"
                             )
                         }
 
@@ -503,6 +518,7 @@ fun MainScreen(
             activeTab = state.activeTab,
             trayMode = state.trayInputs.mode,
             pipeMode = state.pipeInputs.mode,
+            onOpenFullHelp = { viewModel.setShowHelpPage(true) },
             onDismiss = { viewModel.setShowBeginnerGuideSheet(false) }
         )
     }
