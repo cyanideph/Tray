@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" width="880" height="270" role="img" aria-label="TrayBend Live CAD Animation Preview">
+  <defs>
+    <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1E293B" stroke-width="0.7" />
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="268" rx="12" fill="#09090B" stroke="#27272A" stroke-width="1.5" />
+
+  <!-- LEFT PANEL: CABLE TRAY V-CUT MITER FOLD -->
+  <g transform="translate(14, 14)">
+    <rect width="418" height="242" rx="8" fill="#0F172A" stroke="#1E293B" />
+    <rect width="418" height="242" rx="8" fill="url(#bpGrid)" />
+    <text x="14" y="24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">
+      CABLE TRAY MITER • FLAT CUT ↔ 45° FOLD
+    </text>
+
+    <!-- Fixed left tray arm -->
+    <rect x="34" y="106" width="150" height="68" fill="#1E293B" stroke="#64748B" stroke-width="1.8" />
+    <!-- Keep rail (bottom uncut hinge) -->
+    <line x1="34" y1="174" x2="184" y2="174" stroke="#34D399" stroke-width="3.5" />
+    <text x="58" y="194" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#34D399">
+      KEEP HINGE RAIL
+    </text>
+
+    <!-- Red V-Cut Notch highlight -->
+    <polygon points="154,106 214,106 184,174" fill="#FB7185" fill-opacity="0.22" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="4 3">
+      <animate attributeName="fill-opacity" values="0.32;0.08;0.32" dur="4s" repeatCount="indefinite" />
+    </polygon>
+    <text x="150" y="94" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FB7185">
+      CUT BACK ±d
+    </text>
+
+    <!-- Pivoting right tray wing around hinge (184, 174) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 184 174; -42 184 174; -42 184 174; 0 184 174" keyTimes="0;0.42;0.78;1" dur="4.5s" repeatCount="indefinite" />
+      <rect x="184" y="106" width="142" height="68" fill="#334155" fill-opacity="0.72" stroke="#94A3B8" stroke-width="1.8" />
+      <line x1="184" y1="174" x2="326" y2="174" stroke="#34D399" stroke-width="3.5" />
+      <line x1="210" y1="140" x2="310" y2="140" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="6 4" />
+    </g>
+
+    <!-- Pivot hinge dot -->
+    <circle cx="184" cy="174" r="5" fill="#FBBF24" stroke="#09090B" stroke-width="1.5" />
+
+    <!-- Bottom Ruler strip -->
+    <line x1="34" y1="220" x2="384" y2="220" stroke="#475569" stroke-width="1.2" />
+    <path d="M 34 214 V 226 M 154 214 V 226 M 184 212 V 228 M 214 214 V 226" stroke="#38BDF8" stroke-width="1.4" />
+    <text x="148" y="234" font-family="ui-monospace, monospace" font-size="10" fill="#FBBF24">CL</text>
+  </g>
+
+  <!-- RIGHT PANEL: CONDUIT 90° STUB-UP + BENDER SHOE -->
+  <g transform="translate(448, 14)">
+    <rect width="418" height="242" rx="8" fill="#0F172A" stroke="#1E293B" />
+    <rect width="418" height="242" rx="8" fill="url(#bpGrid)" />
+    <text x="14" y="24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">
+      EMT CONDUIT 90° STUB • BENFIELD SHOE MARKS
+    </text>
+
+    <!-- Translucent Bender Shoe around elbow -->
+    <path d="M 164 178 Q 252 178 252 94 L 222 94 Q 222 148 164 148 Z" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3" />
+
+    <!-- Static base conduit -->
+    <line x1="42" y1="166" x2="178" y2="166" stroke="#94A3B8" stroke-width="12" stroke-linecap="round" />
+
+    <!-- Animated curved 90 deg conduit sweep -->
+    <path d="M 176 166 Q 238 166 238 104 L 238 56" fill="none" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round" stroke-dasharray="165" stroke-dashoffset="165">
+      <animate attributeName="stroke-dashoffset" values="165;0;0;165" keyTimes="0;0.42;0.82;1" dur="4.5s" repeatCount="indefinite" />
+    </path>
+    <!-- Specular pipe center sheen -->
+    <path d="M 44 164 H 176 Q 236 164 236 104 V 58" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Shoe Marks: Arrow, Rim, Star -->
+    <g font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">
+      <line x1="176" y1="146" x2="176" y2="188" stroke="#FB7185" stroke-width="2" />
+      <circle cx="176" cy="166" r="4" fill="#FB7185" />
+      <text x="146" y="204" fill="#FB7185">▲ ARROW</text>
+
+      <line x1="214" y1="138" x2="226" y2="164" stroke="#FBBF24" stroke-width="1.8" />
+      <text x="218" y="178" fill="#FBBF24">★ STAR</text>
+    </g>
+
+    <!-- Finished Stub Height Witness Line -->
+    <line x1="278" y1="56" x2="278" y2="172" stroke="#38BDF8" stroke-width="1.6" />
+    <line x1="252" y1="56" x2="286" y2="56" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 3" />
+    <line x1="230" y1="172" x2="286" y2="172" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 3" />
+    <rect x="286" y="102" width="110" height="24" rx="5" fill="#09090B" stroke="#38BDF8" stroke-width="1" />
+    <text x="295" y="118" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#38BDF8">
+      STUB − DEDUCT
+    </text>
+  </g>
+</svg>

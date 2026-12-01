@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 210" width="880" height="210" role="img" aria-label="TrayBend Animated Header Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" />
+      <stop offset="60%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#18181B" />
+    </linearGradient>
+    <linearGradient id="cyanAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+    <linearGradient id="scanSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="cadGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.9" />
+      <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="24 24" dur="14s" repeatCount="indefinite" />
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="876" height="206" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="880" height="210" fill="url(#bgGrad)" />
+    <rect width="880" height="210" fill="url(#cadGrid)" opacity="0.85" />
+
+    <!-- Corner CAD registration crosshairs -->
+    <g stroke="#334155" stroke-width="1.2">
+      <path d="M 18 10 V 26 M 10 18 H 26" />
+      <path d="M 862 10 V 26 M 854 18 H 870" />
+      <path d="M 18 184 V 200 M 10 192 H 26" />
+      <path d="M 862 184 V 200 M 854 192 H 870" />
+    </g>
+
+    <!-- Left Animated Emblem -->
+    <g transform="translate(52, 35)">
+      <rect x="0" y="0" width="136" height="136" rx="20" fill="#0F172A" stroke="#27272A" stroke-width="1.5" />
+      <!-- Cable Tray corner frame -->
+      <path d="M 26 98 V 44 Q 26 26 44 26 H 104" fill="none" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.28" />
+      <path d="M 26 98 V 44 Q 26 26 44 26 H 104" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="160" stroke-dashoffset="160">
+        <animate attributeName="stroke-dashoffset" values="160;0;0;160" keyTimes="0;0.35;0.85;1" dur="4.5s" repeatCount="indefinite" />
+      </path>
+      <!-- Inner parallel conduit sweep -->
+      <path d="M 48 106 V 60 Q 48 48 60 48 H 108" fill="none" stroke="#E2E8F0" stroke-width="5.5" stroke-linecap="round" />
+      <!-- 45 deg V-Cut Miter line -->
+      <line x1="28" y1="28" x2="76" y2="76" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="5 4" />
+      <circle cx="52" cy="52" r="5" fill="#FBBF24">
+        <animate attributeName="r" values="4;6.5;4" dur="2.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.7;1;0.7" dur="2.2s" repeatCount="indefinite" />
+      </circle>
+      <!-- Pulsing live angle arc -->
+      <path d="M 52 80 A 28 28 0 0 1 80 52" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+      </path>
+    </g>
+
+    <!-- Main Typography -->
+    <text x="218" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" fill="#FAFAFA" letter-spacing="-1">
+      Tray<tspan fill="url(#cyanAmber)">Bend</tspan>
+    </text>
+
+    <text x="220" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#94A3B8" letter-spacing="2.5">
+      CABLE TRAY MITERS &amp; CONDUIT BENDING CAD
+    </text>
+
+    <!-- Status Pills -->
+    <g transform="translate(220, 138)">
+      <rect x="0" y="0" width="136" height="28" rx="6" fill="#18181B" stroke="#27272A" />
+      <circle cx="15" cy="14" r="4" fill="#34D399">
+        <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <text x="26" y="18.5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#E4E4E7">15 BEND MODES</text>
+
+      <rect x="148" y="0" width="142" height="28" rx="6" fill="#18181B" stroke="#27272A" />
+      <text x="161" y="18.5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#38BDF8">LIVE CAD + LEVEL</text>
+
+      <rect x="302" y="0" width="134" height="28" rx="6" fill="#18181B" stroke="#27272A" />
+      <text x="316" y="18.5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#FBBF24">CREATED BY CY</text>
+    </g>
+
+    <!-- Right-side schematic decorative waveform / ruler ticks -->
+    <g transform="translate(705, 42)" opacity="0.65">
+      <rect x="0" y="0" width="135" height="122" rx="10" fill="#09090B" stroke="#1E293B" />
+      <text x="12" y="22" font-family="ui-monospace, monospace" font-size="10" fill="#64748B">LIVE TELEMETRY</text>
+      <text x="12" y="48" font-family="ui-monospace, monospace" font-size="20" font-weight="700" fill="#38BDF8">45.0°</text>
+      <text x="12" y="68" font-family="ui-monospace, monospace" font-size="11" fill="#34D399">d = 124.3 mm</text>
+      <text x="12" y="86" font-family="ui-monospace, monospace" font-size="11" fill="#FBBF24">NEC 40% OK</text>
+      <line x1="12" y1="102" x2="122" y2="102" stroke="#334155" stroke-width="2" />
+      <circle cx="24" cy="102" r="4" fill="#38BDF8">
+        <animate attributeName="cx" values="20;114;20" dur="3.6s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- Bottom animated laser sweep -->
+    <rect x="-220" y="204" width="220" height="4" fill="url(#scanSweep)">
+      <animate attributeName="x" from="-220" to="880" dur="3.4s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="1" y="1" width="878" height="208" rx="14" fill="none" stroke="#27272A" stroke-width="1.5" />
+</svg>

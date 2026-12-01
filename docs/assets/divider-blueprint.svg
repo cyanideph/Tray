@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 24" width="880" height="24" role="img" aria-label="Blueprint Section Divider">
+  <defs>
+    <linearGradient id="pulseLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <line x1="0" y1="12" x2="880" y2="12" stroke="#27272A" stroke-width="1.5" />
+  <g stroke="#3F3F46" stroke-width="1">
+    <line x1="110" y1="7" x2="110" y2="17" />
+    <line x1="220" y1="7" x2="220" y2="17" />
+    <line x1="330" y1="7" x2="330" y2="17" />
+    <line x1="440" y1="4" x2="440" y2="20" stroke="#38BDF8" stroke-width="1.5" />
+    <line x1="550" y1="7" x2="550" y2="17" />
+    <line x1="660" y1="7" x2="660" y2="17" />
+    <line x1="770" y1="7" x2="770" y2="17" />
+  </g>
+  <rect x="-180" y="10.5" width="180" height="3" fill="url(#pulseLine)">
+    <animate attributeName="x" from="-180" to="880" dur="4s" repeatCount="indefinite" />
+  </rect>
+</svg>
